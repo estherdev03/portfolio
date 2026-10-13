@@ -36,8 +36,14 @@ const Education = () => {
       <div className="border border-neutral-800 bg-[#111] rounded-[14px] overflow-hidden">
         <div className="p-[clamp(20px,3vw,32px)] flex flex-wrap justify-between items-start gap-5 border-b border-[#222]">
           <div className="flex flex-col gap-1.5 min-w-0">
-            <div className="font-display text-[clamp(22px,2.8vw,30px)] font-semibold tracking-[-0.02em]">
-              University of Calgary
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <div className="font-display text-[clamp(22px,2.8vw,30px)] font-semibold tracking-[-0.02em]">
+                University of Calgary
+              </div>
+
+              <span className="mt-2 px-2.5 font-semibold py-0.5 bg-neutral-800 rounded-full text-xs text-neutral-300">
+                GPA: 3.76 / 4.0
+              </span>
             </div>
             <div className="text-[17px] text-neutral-200">
               Bachelor of Science in Computer Science
@@ -46,7 +52,7 @@ const Education = () => {
               Minor in Mathematics
             </div>
           </div>
-          <div className="flex flex-col gap-2 text-sm">
+          <div className="flex flex-col sm:items-end gap-2 text-sm">
             <div className="flex items-center gap-2 text-neutral-200">
               <CiCalendar className="text-base" />
               <span>Expected graduation: May 2027</span>
@@ -68,11 +74,11 @@ const Education = () => {
           </div>
           <div className="flex items-center gap-2.5 text-[15px]">
             <FaRegCircleCheck className="text-green-400 text-base" />
-            <div>President&apos;s Admission Scholarship</div>
+            <div>Weeratne Memorial Scholarship (2024)</div>
           </div>
           <div className="flex items-center gap-2.5 text-[15px]">
             <FaRegCircleCheck className="text-green-400 text-base" />
-            <div>Weeratne Memorial Scholarship</div>
+            <div>President&apos;s Admission Scholarship (2022)</div>
           </div>
         </div>
         <div className="p-[clamp(20px,3vw,32px)] flex flex-col gap-4">

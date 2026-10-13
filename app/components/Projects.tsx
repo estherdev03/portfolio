@@ -26,8 +26,8 @@ const Projects = () => {
         semantic embeddings, Reciprocal Rank Fusion (RRF), and Cohere reranking.
       </li>
       <li>
-        Benchmarked NOC retrieval pipelines against ground-truth labeled
-        datasets in noc/evaluate.py, evaluating hit rates and NDCG@10 scores.
+        Benchmarked 4 retrieval pipelines on a labeled query set, reaching a
+        100% top-10 hit rate and 0.673 NDCG@10 (+14% over keyword-only search).
       </li>
       <li>
         Engineered a 100% deterministic, auditable rule engine with Pydantic for
@@ -56,8 +56,8 @@ const Projects = () => {
   const maplePathBenchmark = (
     <>
       <div className="highlight-tile">
-        <div>NDCG@10 Benchmark</div>
-        <div>Retrieval eval</div>
+        <div>+14% NDCG@10</div>
+        <div>vs. keyword search</div>
       </div>
       <div className="highlight-tile">
         <div>LangGraph State</div>
@@ -117,7 +117,7 @@ const Projects = () => {
   const pomodoroBenchmark = (
     <>
       <div className="highlight-tile">
-        <div>15 REST Endpoints</div>
+        <div>16 REST Endpoints</div>
         <div>NestJS API</div>
       </div>
       <div className="highlight-tile">
@@ -253,7 +253,8 @@ const Projects = () => {
           <li>
             Benchmarking and tuning hybrid search parameters (BM25 weights,
             vector distance metrics, RRF constant k) against ground-truth
-            evaluation sets using NDCG@10.
+            evaluation sets using NDCG@10, improving ranking quality 14% over
+            keyword-only search.
           </li>
         </>
       ),

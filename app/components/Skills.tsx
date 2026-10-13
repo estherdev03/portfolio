@@ -127,8 +127,8 @@ const Skills = () => {
           <div className="flex flex-wrap gap-2">
             <SkillItem>Data Structures & Algorithms</SkillItem>
             <SkillItem>{"Object-Oriented Design (OOP)"}</SkillItem>
-            <SkillItem>Concurrency & Multithreading </SkillItem>
-            <SkillItem>Distributed System</SkillItem>
+            {/* <SkillItem>Concurrency & Multithreading </SkillItem>
+            <SkillItem>Distributed System</SkillItem> */}
           </div>
         </div>
       </div>

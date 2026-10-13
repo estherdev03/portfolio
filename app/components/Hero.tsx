@@ -13,16 +13,16 @@ import ResumeModal from "./ResumeModal";
 import { FiLinkedin } from "react-icons/fi";
 
 const COMMITS = [
-  { hash: "a1f3c9e", type: "fix", message: "off-by-one error (again)" },
+  { hash: "4e8b1d2", type: "feat", message: "ship small, iterate often" },
+  { hash: "9c3f7a0", type: "fix", message: "root cause over quick patches" },
+  { hash: "b17d5e6", type: "test", message: "break it before users do" },
+  { hash: "2a6c9f4", type: "perf", message: "measure first, optimize second" },
+  { hash: "e05b38c", type: "docs", message: "comment the why, not the what" },
   {
-    hash: "7b2d4e1",
-    type: "feat",
-    message: "trade sleep for one more LeetCode",
+    hash: "71f4ad9",
+    type: "chore",
+    message: "leave it cleaner than I found it",
   },
-  { hash: "e9c0a52", type: "chore", message: "read someone else's postmortem" },
-  { hash: "3d8f6b7", type: "refactor", message: "rename x → x2 → finalX" },
-  { hash: "c41e0d9", type: "docs", message: "explain code I wrote at 2am" },
-  { hash: "5f7a2b8", type: "test", message: "make it green without cheating" },
 ];
 
 const TerminalCard = () => {

@@ -41,27 +41,27 @@ const ResumeLink = ({
 
 const Project = ({
   title,
-  category,
+  date,
   stack,
   source,
   demo,
   bullets,
 }: {
   title: string;
-  category: string;
+  date: string;
   stack: string;
   source: string;
   demo: string;
   bullets: React.ReactNode[];
 }) => (
-  <div className="mb-3">
+  <div className="mb-2">
     <div className="flex flex-wrap justify-between gap-x-4">
       <span className="font-bold">{title}</span>
-      <span>{category}</span>
+      <span className="font-bold">{date}</span>
     </div>
     <div className="italic">
       {stack} | <ResumeLink href={source}>Source</ResumeLink> |{" "}
-      <ResumeLink href={demo}>Demo</ResumeLink>
+      <ResumeLink href={demo}>Live Demo</ResumeLink>
     </div>
     <Bullets items={bullets} />
   </div>
@@ -128,69 +128,51 @@ const ResumeModal = ({ closeModal }: { closeModal: () => void }) => {
                 ESTHER TRAN
               </h1>
               <div>
-                Calgary, Alberta (open to remote/relocation) | (587) 830 6106 |{" "}
+                Calgary, AB (open to remote/relocation) | (587) 830-6106 |{" "}
                 <ResumeLink href="mailto:thimytuyen.tran@ucalgary.ca">
                   thimytuyen.tran@ucalgary.ca
                 </ResumeLink>
               </div>
               <div>
-                GitHub:{" "}
-                <ResumeLink href="https://github.com/estherdev03">
-                  estherdev03
+                <ResumeLink href="https://www.linkedin.com/in/esthertran">
+                  linkedin.com/in/esthertran
                 </ResumeLink>{" "}
-                | Portfolio:{" "}
+                |{" "}
+                <ResumeLink href="https://github.com/estherdev03">
+                  github.com/estherdev03
+                </ResumeLink>{" "}
+                |{" "}
                 <ResumeLink href="https://esthertran.dev">
                   esthertran.dev
                 </ResumeLink>
               </div>
             </header>
 
-            <SectionTitle>Profile</SectionTitle>
-            <p className="text-justify">
-              Fourth-year Computer Science student, minor in Mathematics, at the
-              University of Calgary and two-time Dean&apos;s Honours List
-              recipient, seeking a Winter 2027 Software Engineering Internship.
-              Builds and ships production systems end to end, from a
-              hybrid-search AI assistant for Canadian immigration to a secure
-              full-stack platform with two-factor authentication and OAuth2,
-              each deployed and publicly accessible. Brings a strong foundation
-              in algorithms and systems, a disciplined approach to strictly
-              typed, testable code and the drive to learn unfamiliar
-              technologies quickly and own work from design through deployment.
-            </p>
-
             <SectionTitle>Highlights of Qualifications</SectionTitle>
             <Bullets
               items={[
                 <>
-                  <b>Full-Stack Development:</b> Built and deployed three
-                  production web applications end to end using TypeScript,
-                  React/Next.js, NestJS, Express, and FastAPI, with frontends on
-                  Vercel and containerized backends on Railway.
+                  <b>Full-Stack Development:</b> Designed, built and deployed 3
+                  production web applications end to end with TypeScript,
+                  React/Next.js, NestJS, Express and FastAPI, shipping frontends
+                  on Vercel and containerized backends on Railway.
                 </>,
                 <>
-                  <b>AI &amp; Information Retrieval:</b> Designed a hybrid RAG
-                  pipeline (BM25 + pgvector + Reciprocal Rank Fusion + Cohere
-                  reranking) over 516 NOC occupation groups and benchmarked four
-                  retrieval pipelines using NDCG@10.
+                  <b>AI &amp; Information Retrieval:</b> Built a hybrid RAG
+                  search pipeline over 516 NOC occupation groups that improved
+                  ranking quality (NDCG@10) by 14% over keyword search, chosen
+                  from 4 benchmarked retrieval approaches.
                 </>,
                 <>
-                  <b>Software Quality &amp; Testing:</b> Built a fully
-                  deterministic, auditable rule engine covered by an automated
-                  pytest suite, uses strict typing (TypeScript, Pydantic, Zod)
-                  to catch boundary bugs before runtime.
+                  <b>Application Security:</b> Implemented JWT, bcrypt, TOTP
+                  two-factor authentication, Google/GitHub OAuth2 and an
+                  httpOnly-cookie BFF proxy, backed by coursework in Network
+                  Systems Security.
                 </>,
                 <>
-                  <b>Application Security:</b> Implemented JWT authentication,
-                  bcrypt hashing, TOTP two-factor authentication, Google/GitHub
-                  OAuth2, and an httpOnly-cookie BFF proxy, completed coursework
-                  in Network Systems Security.
-                </>,
-                <>
-                  <b>Self-Directed Learning:</b> Independently studying AWS
-                  cloud infrastructure, distributed systems (Raft, CAP,
-                  sharding, Kafka/SQS), and system design patterns such as DDD
-                  and gRPC microservices.
+                  <b>Code Quality:</b> Writes strictly typed, testable code
+                  (TypeScript, Pydantic, Zod) with automated test suites
+                  (pytest) to catch defects before production.
                 </>,
               ]}
             />
@@ -200,130 +182,89 @@ const ResumeModal = ({ closeModal }: { closeModal: () => void }) => {
               <span className="font-bold">
                 Bachelor of Science in Computer Science, Minor in Mathematics
               </span>
-              <span>Expected graduation: May 2027</span>
+              <span className="font-bold">Expected graduation: May 2027</span>
             </div>
-            <div className="italic">
-              University of Calgary, Calgary, Alberta
+            <div className="flex flex-wrap justify-between gap-x-4">
+              <span className="italic">University of Calgary, Calgary, AB</span>
+              <span className="font-bold">GPA: 3.76/4.00</span>
             </div>
-            <div className="mt-2 font-bold">Relevant Courses</div>
             <Bullets
               items={[
                 <>
-                  <b>
-                    Data Structures, Algorithms &amp; Their Analysis, Design
-                    &amp; Analysis of Algorithms:
-                  </b>{" "}
-                  algorithm design, correctness proofs, and asymptotic
-                  complexity
+                  <b>Awards:</b> Dean&apos;s Honours List (2023–2025), Weeratne
+                  Memorial Scholarship (2024), President&apos;s Admission
+                  Scholarship (2022)
                 </>,
                 <>
-                  <b>Principles of Operating Systems:</b> processes,
-                  concurrency, scheduling, and memory management
-                </>,
-                <>
-                  <b>Database Management Systems:</b> relational modelling, SQL,
-                  indexing, and transactions
-                </>,
-                <>
-                  <b>Network Systems Security, Machine Learning:</b> secure
-                  system design and applied ML methods
-                </>,
-                <>
-                  <b>
-                    Theoretical Foundations of Computer Science, Programming
-                    Paradigms:
-                  </b>{" "}
-                  computability, formal languages, functional and logic
-                  programming
+                  <b>Relevant Courses:</b> Data Structures &amp; Algorithms,
+                  Design &amp; Analysis of Algorithms, Operating Systems,
+                  Database Management Systems, Network Systems Security, Machine
+                  Learning
                 </>,
               ]}
             />
 
-            <SectionTitle>Skills</SectionTitle>
+            <SectionTitle>Technical Skills</SectionTitle>
             <Bullets
               items={[
                 <>
-                  <b>Languages:</b> TypeScript, JavaScript, Python, Go, Java,
-                  SQL
+                  <b>Languages:</b> TypeScript, JavaScript, Python, SQL
                 </>,
                 <>
-                  <b>Frontend:</b> React, Next.js, Tailwind CSS, Vite, Zustand,
-                  React Hook Form, Zod
+                  <b>Frontend:</b> React, Next.js, Tailwind CSS, Zustand, React
+                  Hook Form, Zod, Vite
                 </>,
                 <>
-                  <b>Backend &amp; Databases:</b> Node.js, NestJS, Express,
-                  FastAPI, SQLAlchemy, TypeORM, PostgreSQL, pgvector, MongoDB
+                  <b>Backend &amp; AI:</b> Node.js, NestJS, Express, FastAPI,
+                  LangGraph, REST APIs, OAuth2/JWT
                 </>,
                 <>
-                  <b>Tools &amp; DevOps:</b> Git/GitHub, Docker, Docker Compose,
-                  GitHub Actions (CI/CD), Linux shell, Postman, pytest
+                  <b>Databases:</b> PostgreSQL, pgvector, MongoDB, TypeORM,
+                  SQLAlchemy
                 </>,
                 <>
-                  <b>Fundamentals:</b> Data structures &amp; algorithms,
-                  object-oriented design, concurrency &amp; multithreading,
-                  distributed systems
+                  <b>DevOps &amp; Tools:</b> Git/GitHub, Docker, Docker Compose,
+                  GitHub Actions (CI/CD), Linux, Vercel, Railway, pytest,
+                  Postman
                 </>,
               ]}
             />
 
             <SectionTitle>Projects</SectionTitle>
             <Project
-              title="MaplePath: AI Express Entry Immigration Assistant"
-              category="AI & RAG"
-              stack="Python 3.12, LangGraph, FastAPI, PostgreSQL/pgvector, Cohere Rerank, Next.js, Docker, pytest"
+              title="MaplePath - AI Express Entry Immigration Assistant"
+              date="Jun 2026 - Oct 2026"
+              stack="Python, FastAPI, LangGraph, PostgreSQL/pgvector, Cohere Rerank, Next.js, Docker, pytest"
               source="https://github.com/estherdev03/MaplePath"
               demo="https://maple-path-black.vercel.app"
               bullets={[
-                "Architected an event-driven LangGraph orchestrator with typed state that routes applicant intake through extraction, NOC retrieval, classification, and eligibility evaluation",
-                "Built a hybrid search pipeline combining BM25, pgvector semantic embeddings, Reciprocal Rank Fusion, and Cohere reranking across 516 NOC 2021 unit groups",
-                "Benchmarked four retrieval pipelines against ground-truth labelled data using hit rate and NDCG@10 to select the most accurate approach",
-                "Engineered a 100% deterministic Pydantic rule engine for CRS points, FSW 67-point grid checks, and IELTS/CELPIP/PTE/TEF/TCF-to-CLB conversions, verified by an automated pytest suite",
-                "Shipped a responsive Next.js frontend with live CRS simulation and interactive NOC code exploration",
+                "Architected a LangGraph agent workflow with typed state that routes applicant intake through extraction, NOC retrieval, classification and eligibility evaluation.",
+                "Built a hybrid search pipeline (BM25, pgvector, Reciprocal Rank Fusion, Cohere reranking) over 516 NOC 2021 groups, reaching a 100% top-10 hit rate and 0.673 NDCG@10 (+14% over keyword-only search) across 4 benchmarked pipelines on a 9-query labelled set, sized to fit Cohere Rerank free-tier limits.",
+                "Engineered a 100% deterministic Pydantic rule engine for CRS scoring, the FSW 67-point grid and 5 language-test-to-CLB conversions, verified by an automated pytest suite.",
               ]}
             />
             <Project
-              title="Pomodoro App: Productivity & Session Tracking Platform"
-              category="Backend & Security"
-              stack="TypeScript, NestJS 11, TypeORM, PostgreSQL, Next.js 16, Zustand, Passport.js, Docker"
+              title="Pomodoro App - Productivity & Session Tracking Platform"
+              date="Feb 2026 - Mar 2026"
+              stack="TypeScript, NestJS, TypeORM, PostgreSQL, Next.js, Zustand, Passport.js, Docker"
               source="https://github.com/estherdev03/pomodoro-app"
               demo="https://pomodoro-murex-beta.vercel.app"
               bullets={[
-                "Developed a modular NestJS backend exposing 15 REST endpoints, with TypeORM migrations and Docker Compose for reproducible development",
-                "Engineered authentication with bcrypt, JWT access tokens, optional TOTP two-factor authentication (QR setup and verification), and Google + GitHub OAuth2",
-                "Implemented a session lifecycle API (start, end, current, history) managing 25-minute focus, 5-minute short break, and 15-minute long break intervals",
-                "Built a reactive Next.js frontend with Zustand and React Hook Form + Zod, mirrored by class-validator DTOs on the server, behind an httpOnly-cookie BFF proxy",
-                "Deployed the frontend to Vercel and the containerized backend and PostgreSQL database to Railway",
+                "Developed a modular NestJS REST API with 16 endpoints, including a full session lifecycle (start, end, current, history), using TypeORM migrations and Docker Compose.",
+                "Secured user accounts with bcrypt, JWT access tokens, optional TOTP two-factor authentication and Google/GitHub OAuth2 behind an httpOnly-cookie Backend-for-Frontend proxy.",
+                "Built a Next.js frontend validated with React Hook Form + Zod and mirrored server-side DTOs, deployed to Vercel with the containerized API and PostgreSQL on Railway.",
               ]}
             />
             <Project
-              title="MERN Canva: Browser-Based Graphic Design Tool"
-              category="Full Stack & Graphics"
-              stack="React, Node.js, Express 5, MongoDB/Mongoose, Tailwind CSS, Cloudinary API, Passport.js"
+              title="MERN Canva - Browser-Based Graphic Design Tool"
+              date="Feb 2026 - Mar 2026"
+              stack="React, Node.js, Express, MongoDB/Mongoose, Tailwind CSS, Cloudinary API, Passport.js"
               source="https://github.com/estherdev03/mern-canva"
-              demo="https://mern-canva-navy.vercel.app"
+              demo="https://artboard-navy.vercel.app"
               bullets={[
-                "Built a multi-layer canvas editor supporting real-time drag, resize, rotate, z-index layering, font customization, and colour picking",
-                "Architected a media pipeline connecting Express 5 to the Cloudinary API for instant uploads, asset management, and transformed image delivery",
-                "Implemented hybrid authentication with email/password JWT login and Google OAuth 2.0 via Passport.js",
-                "Designed six Mongoose models for designs, users, and reusable templates, and enabled high-resolution PNG/JPEG export via client-side rasterization",
-              ]}
-            />
-
-            <SectionTitle>Awards &amp; Scholarships</SectionTitle>
-            <Bullets
-              items={[
-                <>
-                  <b>Dean&apos;s Honours List,</b> University of Calgary,
-                  Calgary, Alberta (2023–2025)
-                </>,
-                <>
-                  <b>President&apos;s Admission Scholarship,</b> University of
-                  Calgary, Calgary, Alberta
-                </>,
-                <>
-                  <b>Weeratne Memorial Scholarship,</b> University of Calgary,
-                  Calgary, Alberta
-                </>,
+                "Built a multi-layer canvas editor in React with real-time drag, resize, rotate, layering, font and colour controls, plus high-resolution PNG/JPEG export.",
+                "Architected an Express media pipeline integrated with the Cloudinary API for image upload, asset management and optimized image delivery.",
+                "Designed 6 Mongoose data models for users, designs and reusable templates and implemented JWT email/password and Google OAuth 2.0 login via Passport.js.",
               ]}
             />
           </article>
