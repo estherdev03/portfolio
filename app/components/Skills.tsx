@@ -113,7 +113,7 @@ const Skills = () => {
             <SkillItem>Git & Github</SkillItem>
             <SkillItem>Docker</SkillItem>
             <SkillItem>Linux/Unix Shell</SkillItem>
-            <SkillItem>{"CI/CD (Github Action)"}</SkillItem>
+            {/* <SkillItem>{"CI/CD (Github Action)"}</SkillItem> */}
             <SkillItem>Postman</SkillItem>
           </div>
         </div>
