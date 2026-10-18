@@ -99,7 +99,7 @@ const Skills = () => {
             <SkillItem>FastAPI</SkillItem>
             <SkillItem>SQLAlchemy</SkillItem>
             <SkillItem>MongoDB</SkillItem>
-            <SkillItem>PostgresSQL</SkillItem>
+            <SkillItem>PostgreSQL</SkillItem>
           </div>
         </div>
         <div className="border border-neutral-800 bg-[#111] p-[clamp(20px,2.6vw,28px)] rounded-[14px] flex flex-col gap-5">

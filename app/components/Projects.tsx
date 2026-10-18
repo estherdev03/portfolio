@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 export enum ProjectName {
   maplepath = "maplepath",
   pomodoro = "pomodoro",
-  canva_clone = "canva_clone",
+  artboard = "artboard",
 }
 
 const Projects = () => {
@@ -17,8 +17,8 @@ const Projects = () => {
   const maplePathFeatures = (
     <>
       <li>
-        Architected an event-driven LangGraph orchestrator with typed state
-        routing applicant intake through extraction, NOC retrieval,
+        Architected a LangGraph agent workflow with typed state that routes
+        applicant intake through extraction, NOC retrieval,
         classification, and eligibility evaluation.
       </li>
       <li>
@@ -117,7 +117,7 @@ const Projects = () => {
   const pomodoroBenchmark = (
     <>
       <div className="highlight-tile">
-        <div>16 REST Endpoints</div>
+        <div>17 REST Endpoints</div>
         <div>NestJS API</div>
       </div>
       <div className="highlight-tile">
@@ -130,37 +130,45 @@ const Projects = () => {
       </div>
     </>
   );
-  // ------ MERN Canva -----
-  const canvaFeatures = (
+  // ------ Artboard -----
+  const artboardFeatures = (
     <>
       <li>
-        Built an interactive multi-layer visual canvas editor supporting
-        real-time drag-and-drop element positioning, resizing, z-index layering,
-        font customization, and color picking.
+        Built a multi-layer canvas editor in React 19 with drag, resize, and
+        free rotation (atan2 angle around the element centre), plus per-element
+        opacity, z-index, colour, font size/weight, and image corner radius.
       </li>
       <li>
-        Architected media asset pipeline connecting Express 5 with Cloudinary
-        API for instant image uploads, background asset management, and
-        transformed image delivery.
+        Kept dragging smooth by mutating the element&apos;s DOM style on every
+        mousemove and committing the final position to React state only on
+        mouseup, avoiding a full canvas re-render per frame.
       </li>
       <li>
-        Implemented hybrid authentication supporting email/password registration
-        with JWT authentication alongside Google OAuth 2.0 via Passport.js.
+        Built an Express 5 media pipeline: multipart forms are parsed with
+        formidable and pushed to Cloudinary server-side, so API secrets never
+        reach the browser. Images are served with automatic format and quality
+        (f_auto, q_auto), and stale design thumbnails are deleted on every save.
       </li>
       <li>
-        Integrated client-side canvas rasterization via html-to-image allowing
-        users to export and download high-resolution graphic designs directly in
-        PNG/JPEG formats.
+        Rasterized the canvas with html-to-image for high-resolution (3x) PNG
+        and JPEG export, plus auto-generated thumbnails shown on the
+        dashboard&apos;s recent-designs carousel.
       </li>
       <li>
-        Designed clean MongoDB schemas for Design documents, User profiles, and
-        reusable Design Templates.
+        Implemented email/password sign-up (bcrypt + JWT) alongside Google OAuth
+        2.0 via Passport.js, linking Google sign-ins to existing accounts by
+        email.
+      </li>
+      <li>
+        Deployed the Express API as a Vercel serverless function with a cached
+        MongoDB Atlas connection promise to handle cold starts.
       </li>
     </>
   );
-  const canvaTechTags = (
+  const artboardTechTags = (
     <>
       <TechTag>React</TechTag>
+      <TechTag>Vite</TechTag>
       <TechTag>NodeJS</TechTag>
       <TechTag>Express</TechTag>
       <TechTag>MongoDB</TechTag>
@@ -171,19 +179,19 @@ const Projects = () => {
       <TechTag>html-to-image</TechTag>
     </>
   );
-  const canvaBenchmark = (
+  const artboardBenchmark = (
     <>
       <div className="highlight-tile">
         <div>Drag · Resize · Rotate</div>
         <div>Canvas Editor</div>
       </div>
       <div className="highlight-tile">
-        <div>6 Mongoose Models</div>
-        <div>MongoDB Schema</div>
+        <div>17 REST Endpoints</div>
+        <div>Express 5 API</div>
       </div>
       <div className="highlight-tile">
-        <div>PNG Export</div>
-        <div>html-to-image</div>
+        <div>3x PNG / JPEG</div>
+        <div>Export</div>
       </div>
     </>
   );
@@ -192,7 +200,7 @@ const Projects = () => {
   const ProjectsDetailList: {
     maplepath: ProjectDetailProps;
     pomodoro: ProjectDetailProps;
-    canva_clone: ProjectDetailProps;
+    artboard: ProjectDetailProps;
   } = {
     maplepath: {
       main_tag: "AI & RAG",
@@ -329,24 +337,12 @@ const Projects = () => {
       github_url: "https://github.com/estherdev03/pomodoro-app",
       demo_url: "https://pomodoro-murex-beta.vercel.app",
     },
-    canva_clone: {
+    artboard: {
       main_tag: "Full Stack & Graphics",
       secondary_tag: "Live Interactive App",
-      title: "Canva Clone (MERN Canva)",
-      description: `Full-stack browser graphic design tool with multi-layer canvas editor, Cloudinary cloud asset storage & Google OAuth`,
-      techTags: (
-        <>
-          <TechTag>React</TechTag>
-          <TechTag>NodeJS</TechTag>
-          <TechTag>Express</TechTag>
-          <TechTag>MongoDB</TechTag>
-          <TechTag>Mongoose</TechTag>
-          <TechTag>TailwindCSS</TechTag>
-          <TechTag>Cloudinary API</TechTag>
-          <TechTag>PassportJS</TechTag>
-          <TechTag>html-to-image</TechTag>
-        </>
-      ),
+      title: "Artboard",
+      description: `Full-stack browser design tool with a multi-layer canvas editor, template library, Cloudinary asset storage & Google OAuth`,
+      techTags: artboardTechTags,
       category: (
         <>
           <div className="stat-tile">
@@ -354,36 +350,39 @@ const Projects = () => {
             <div>Canvas State</div>
           </div>
           <div className="stat-tile">
-            <div>Cloudinary</div>
-            <div>Cloud Assets</div>
+            <div>f_auto · q_auto</div>
+            <div>Cloudinary Delivery</div>
           </div>
           <div className="stat-tile">
-            <div>Vercel + Atlas</div>
-            <div>Deployment</div>
+            <div>Serverless + Atlas</div>
+            <div>Vercel Deployment</div>
           </div>
         </>
       ),
-      architect: `Powered by a MERN stack architecture with Express 5 REST endpoints managing user projects, design state documents, and Cloudinary image signatures. The React 19 frontend manages active canvas state (elements array, selected element, bounding boxes, layers) and renders modifications with sub-millisecond responsiveness.`,
+      architect: `A MERN app deployed as a single Vercel project: the Vite-built React 19 SPA is served statically, and the Express 5 app is exported as a serverless function behind an /api rewrite. A middleware awaits a cached MongoDB connection promise before any route runs, so cold starts don't fail. The editor holds the design as an array of components (frame, shapes, text, images), each with position, size, rotation, opacity and z-index. Saving sends that array as JSON plus an html-to-image thumbnail in one multipart request; the server uploads the thumbnail to Cloudinary and stores both on the Mongoose Design document. Templates are cloned into a new user design on selection.`,
       technical: (
         <>
           <li>
-            Managing complex nested element manipulation state (coordinates,
-            rotation, scale, z-index ordering) without causing full canvas
-            re-render lag.
+            Keeping drag and resize smooth on a React canvas: pointer moves
+            update the element&apos;s inline style directly, and the final
+            coordinates are written back to component state on mouseup.
           </li>
           <li>
-            Securely proxying and handling authenticated Cloudinary media
-            uploads with secret signing.
+            Getting the Express API working as a Vercel serverless function:
+            fixed duplicate /api prefixes, cold-start database errors (solved
+            with a shared connection promise), and HTML error pages (replaced
+            with a JSON error handler for /api routes).
           </li>
           <li>
-            Synchronizing canvas state persistence to MongoDB while supporting
-            seamless template instantiation.
+            Renamed the project from &quot;MERN Canva&quot; to Artboard and
+            removed all third-party brand assets after Fortinet&apos;s web
+            filter flagged the deployed site as possible brand impersonation.
           </li>
         </>
       ),
-      testing: `Manual end-to-end validation of OAuth redirection flows, canvas element boundary collisions, and export rendering fidelity across different browser viewports.`,
-      takeaway: `Gained extensive experience in state management for graphical canvas interfaces, third-party cloud media SDK integrations, and modern full-stack JavaScript architectures.`,
-      github_url: "https://github.com/estherdev03/mern-canva",
+      testing: `No automated test suite yet. Auth (email and Google OAuth redirects), save/load round-trips, template cloning and PNG/JPEG export were verified manually against the deployed app, and a /api/ping health-check endpoint confirms the serverless API is reachable after each deploy.`,
+      takeaway: `Learned how to manage interactive canvas state in React without per-frame re-renders, keep cloud media credentials server-side, and adapt a long-running Express server to serverless hosting.`,
+      github_url: "https://github.com/estherdev03/artboard",
       demo_url: "https://artboard-navy.vercel.app",
     },
   };
@@ -450,17 +449,17 @@ const Projects = () => {
             handleClick={openModal}
           />
           <ProjectCard
-            id={ProjectName.canva_clone}
+            id={ProjectName.artboard}
             mainHeader="Full Stack & Graphics"
             secondaryHeader="Live Interactive App"
-            title="Canva Clone (MERN Canva)"
-            description="Full-stack browser graphic design tool with multi-layer canvas editor, Cloudinary cloud asset storage & Google OAuth"
-            githubRepo="https://github.com/estherdev03/mern-canva"
+            title="Artboard"
+            description="Full-stack browser design tool with a multi-layer canvas editor, template library, Cloudinary asset storage & Google OAuth"
+            githubRepo="https://github.com/estherdev03/artboard"
             demoUrl="https://artboard-navy.vercel.app"
-            detail="An interactive full-stack graphic design platform inspired by Canva. Features a rich visual canvas workspace for composing multi-element graphics with custom text, geometric shapes, and cloud-stored images, alongside template browsing and instant client-side image rendering export."
-            features={canvaFeatures}
-            techtags={canvaTechTags}
-            benchmark={canvaBenchmark}
+            detail="A full-stack graphic design web app. Users pick a canvas size or start from a template, compose designs from text, shapes, uploaded images and background images, then save to the cloud or download as a high-resolution PNG or JPEG. Designs, thumbnails and uploads are stored per user in MongoDB and Cloudinary."
+            features={artboardFeatures}
+            techtags={artboardTechTags}
+            benchmark={artboardBenchmark}
             handleClick={openModal}
           />
         </div>

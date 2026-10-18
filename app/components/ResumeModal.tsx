@@ -155,7 +155,8 @@ const ResumeModal = ({ closeModal }: { closeModal: () => void }) => {
                   <b>Full-Stack Development:</b> Designed, built and deployed 3
                   production web applications end to end with TypeScript,
                   React/Next.js, NestJS, Express and FastAPI, shipping frontends
-                  on Vercel and containerized backends on Railway.
+                  on Vercel, containerized backends on Railway and a serverless
+                  Express API on Vercel.
                 </>,
                 <>
                   <b>AI &amp; Information Retrieval:</b> Built a hybrid RAG
@@ -224,8 +225,7 @@ const ResumeModal = ({ closeModal }: { closeModal: () => void }) => {
                 </>,
                 <>
                   <b>DevOps &amp; Tools:</b> Git/GitHub, Docker, Docker Compose,
-                  GitHub Actions (CI/CD), Linux, Vercel, Railway, pytest,
-                  Postman
+                  Jest, Linux, Vercel, Railway, pytest, Postman
                 </>,
               ]}
             />
@@ -250,16 +250,16 @@ const ResumeModal = ({ closeModal }: { closeModal: () => void }) => {
               source="https://github.com/estherdev03/pomodoro-app"
               demo="https://pomodoro-murex-beta.vercel.app"
               bullets={[
-                "Developed a modular NestJS REST API with 16 endpoints, including a full session lifecycle (start, end, current, history), using TypeORM migrations and Docker Compose.",
+                "Developed a modular NestJS REST API with 17 endpoints, including a full session lifecycle (start, end, current, history), using TypeORM migrations and Docker Compose.",
                 "Secured user accounts with bcrypt, JWT access tokens, optional TOTP two-factor authentication and Google/GitHub OAuth2 behind an httpOnly-cookie Backend-for-Frontend proxy.",
                 "Built a Next.js frontend validated with React Hook Form + Zod and mirrored server-side DTOs, deployed to Vercel with the containerized API and PostgreSQL on Railway.",
               ]}
             />
             <Project
-              title="MERN Canva - Browser-Based Graphic Design Tool"
+              title="Artboard - Browser-Based Graphic Design Tool"
               date="Feb 2026 - Mar 2026"
               stack="React, Node.js, Express, MongoDB/Mongoose, Tailwind CSS, Cloudinary API, Passport.js"
-              source="https://github.com/estherdev03/mern-canva"
+              source="https://github.com/estherdev03/artboard"
               demo="https://artboard-navy.vercel.app"
               bullets={[
                 "Built a multi-layer canvas editor in React with real-time drag, resize, rotate, layering, font and colour controls, plus high-resolution PNG/JPEG export.",
