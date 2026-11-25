@@ -18,21 +18,24 @@ const Projects = () => {
     <>
       <li>
         Architected a LangGraph agent workflow with typed state that routes
-        applicant intake through extraction, NOC retrieval,
-        classification, and eligibility evaluation.
+        intake through LLM extraction, user confirmation, NOC retrieval and
+        classification, CRS and eligibility scoring, and personalized advice.
       </li>
       <li>
-        Built a hybrid search pipeline combining BM25 keyword search, pgvector
-        semantic embeddings, Reciprocal Rank Fusion (RRF), and Cohere reranking.
+        Implemented and benchmarked 4 retrieval pipelines (BM25, pgvector,
+        Reciprocal Rank Fusion, Cohere-reranked hybrid) over 516 NOC 2021 groups
+        on 300 labelled job descriptions.
       </li>
       <li>
-        Benchmarked 4 retrieval pipelines on a labeled query set, reaching a
-        100% top-10 hit rate and 0.673 NDCG@10 (+14% over keyword-only search).
+        Shipped the measured winner, pgvector semantic search: 0.609 NDCG@10 and
+        a 99% top-10 hit rate, +0.108 over keyword search (0.501) and ahead of
+        the reranked hybrid (0.583).
       </li>
       <li>
         Engineered a 100% deterministic, auditable rule engine with Pydantic for
         CRS points, language conversions (IELTS, CELPIP, PTE, TEF, TCF to CLB),
-        and FSW 67-point grid checks.
+        and FSW 67-point grid checks, with 100% test coverage of the CRS and API
+        modules.
       </li>
       <li>
         Shipped a responsive Next.js frontend with live interactive CRS
@@ -47,7 +50,7 @@ const Projects = () => {
       <TechTag>FastAPI</TechTag>
       <TechTag>pgvector</TechTag>
       <TechTag>PostgreSQL</TechTag>
-      <TechTag>Cohere Rerank</TechTag>
+      <TechTag>OpenAI</TechTag>
       <TechTag>NextJS</TechTag>
       <TechTag>Docker</TechTag>
       <TechTag>pytest</TechTag>
@@ -56,7 +59,7 @@ const Projects = () => {
   const maplePathBenchmark = (
     <>
       <div className="highlight-tile">
-        <div>+14% NDCG@10</div>
+        <div>+0.108 NDCG@10</div>
         <div>vs. keyword search</div>
       </div>
       <div className="highlight-tile">
@@ -207,26 +210,14 @@ const Projects = () => {
       secondary_tag: "Featured Architecture",
       title: "MaplePath AI",
       description: `Production AI Express Entry assistant: LangGraph multi-step
-          orchestration, hybrid search (BM25 + pgvector + Cohere), and
+          orchestration, benchmark-selected pgvector retrieval, and
           deterministic CRS scoring`,
-      techTags: (
-        <>
-          <TechTag>Python 3.12</TechTag>
-          <TechTag>LangGraph</TechTag>
-          <TechTag>FastAPI</TechTag>
-          <TechTag>pgvector</TechTag>
-          <TechTag>PostgreSQL</TechTag>
-          <TechTag>Cohere Rerank</TechTag>
-          <TechTag>NextJS</TechTag>
-          <TechTag>Docker</TechTag>
-          <TechTag>pytest</TechTag>
-        </>
-      ),
+      techTags: maplePathTechTags,
       category: (
         <>
           <div className="stat-tile">
-            <div>BM25 + pgvector + RRF</div>
-            <div>Hybrid Retrieval</div>
+            <div>4 Pipelines · 300 Labels</div>
+            <div>Retrieval Benchmark</div>
           </div>
           <div className="stat-tile">
             <div>7-Node LangGraph</div>
@@ -241,17 +232,19 @@ const Projects = () => {
       architect: ` Decouples probabilistic AI capabilities from regulatory immigration
             rules. The FastAPI backend orchestrates a LangGraph state machine:
             unstructured user text is parsed into typed Pydantic models with
-            constrained field extraction; candidate NOC 2021 job unit groups are
-            retrieved via hybrid BM25 + pgvector search and reranked; LLM
-            chooses strictly among retrieved official candidate groups to
-            prevent hallucinations; and pure Python rule engines
-            deterministically calculate CRS points and eligibility.`,
+            constrained field extraction; after the user confirms the profile,
+            candidate NOC 2021 job unit groups are retrieved via pgvector
+            semantic search; the LLM chooses strictly among those official
+            candidate groups to prevent hallucinations; pure Python rule
+            engines deterministically calculate CRS points and eligibility; and
+            a final LLM step turns the computed results into personalized
+            advice.`,
       technical: (
         <>
           <li>
             Eliminating LLM hallucination of non-existent Canadian NOC job codes
-            (resolved by passing candidate context strictly from the hybrid
-            retrieval layer and forcing the model to select from candidates).
+            (resolved by passing candidate context strictly from the retrieval
+            layer and forcing the model to select from candidates).
           </li>
           <li>
             Handling complex official language test score conversions across 5
@@ -259,21 +252,24 @@ const Projects = () => {
             Canadian Language Benchmarks (CLB / NCLC).
           </li>
           <li>
-            Benchmarking and tuning hybrid search parameters (BM25 weights,
-            vector distance metrics, RRF constant k) against ground-truth
-            evaluation sets using NDCG@10, improving ranking quality 14% over
-            keyword-only search.
+            Choosing the retrieval method by evidence rather than assumption:
+            benchmarked BM25, pgvector, RRF and a Cohere-reranked hybrid on 300
+            labelled job descriptions with NDCG@10 and hit rate. The simpler
+            pgvector search (0.609) beat the reranked hybrid (0.583), so it
+            shipped; runs are cached by the labels file&apos;s hash to stay
+            within Cohere&apos;s rate limits.
           </li>
         </>
       ),
-      testing: `Comprehensive automated pytest test suite mirroring backend
-            architecture (tests/), validating graph routing transitions,
-            deterministic CRS point conversions, and retrieval ranking
-            benchmarks.`,
-      takeaway: ` Mastered modern agentic workflow patterns with LangGraph, hybrid
-              vector + keyword retrieval, and the crucial software engineering
-              practice of isolating AI reasoning from auditable deterministic
-              business logic.`,
+      testing: `195 pytest tests mirroring the backend architecture (tests/),
+            covering graph routing, deterministic CRS point conversions,
+            eligibility rules, the API layer, and the retrieval benchmark, with
+            94% backend coverage and 100% coverage of the CRS and API modules.`,
+      takeaway: ` Mastered modern agentic workflow patterns with LangGraph, the
+              value of measuring retrieval quality before choosing a method
+              (the simpler vector search beat a reranked hybrid), and the
+              crucial software engineering practice of isolating AI reasoning
+              from auditable deterministic business logic.`,
       github_url: "https://github.com/estherdev03/MaplePath",
       demo_url: "https://maple-path-black.vercel.app",
     },
@@ -417,14 +413,14 @@ const Projects = () => {
             secondaryHeader="Featured Architecture"
             title="MaplePath"
             description="Production AI Express Entry assistant: LangGraph multi-step
-              orchestration, hybrid search (BM25 + pgvector + Cohere), and
+              orchestration, benchmark-selected pgvector retrieval, and
               deterministic CRS scoring"
             githubRepo="https://github.com/estherdev03/MaplePath"
             demoUrl="https://maple-path-black.vercel.app"
             detail="An intelligent, auditable immigration assistant for Canada's
           Express Entry skilled immigration system. Converts applicant natural
           language into validated profile schemas, retrieves and classifies NOC
-          2021 occupation codes with hybrid search, and deterministically
+          2021 occupation codes with pgvector semantic search, and deterministically
           computes Comprehensive Ranking System (CRS) points and FSW/CEC/FST
           eligibility."
             features={maplePathFeatures}

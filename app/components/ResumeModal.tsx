@@ -159,10 +159,10 @@ const ResumeModal = ({ closeModal }: { closeModal: () => void }) => {
                   Express API on Vercel.
                 </>,
                 <>
-                  <b>AI &amp; Information Retrieval:</b> Built a hybrid RAG
-                  search pipeline over 516 NOC occupation groups that improved
-                  ranking quality (NDCG@10) by 14% over keyword search, chosen
-                  from 4 benchmarked retrieval approaches.
+                  <b>AI &amp; Information Retrieval:</b> Built a RAG pipeline
+                  over 516 NOC occupation groups that improved ranking quality
+                  by +0.108 NDCG@10 over keyword search, chosen from 4
+                  approaches benchmarked on 300 labelled job descriptions.
                 </>,
                 <>
                   <b>Application Security:</b> Implemented JWT, bcrypt, TOTP
@@ -172,8 +172,9 @@ const ResumeModal = ({ closeModal }: { closeModal: () => void }) => {
                 </>,
                 <>
                   <b>Code Quality:</b> Writes strictly typed, testable code
-                  (TypeScript, Pydantic, Zod) with automated test suites
-                  (pytest) to catch defects before production.
+                  (TypeScript, Pydantic, Zod) with automated test suites (195
+                  pytest tests, 94% backend coverage) to catch defects before
+                  production.
                 </>,
               ]}
             />
@@ -192,7 +193,7 @@ const ResumeModal = ({ closeModal }: { closeModal: () => void }) => {
             <Bullets
               items={[
                 <>
-                  <b>Awards:</b> Dean&apos;s Honours List (2023–2025), Weeratne
+                  <b>Awards:</b> Dean&apos;s Honours List (2023-2025), Weeratne
                   Memorial Scholarship (2024), President&apos;s Admission
                   Scholarship (2022)
                 </>,
@@ -233,14 +234,14 @@ const ResumeModal = ({ closeModal }: { closeModal: () => void }) => {
             <SectionTitle>Projects</SectionTitle>
             <Project
               title="MaplePath - AI Express Entry Immigration Assistant"
-              date="Jun 2026 - Oct 2026"
-              stack="Python, FastAPI, LangGraph, PostgreSQL/pgvector, Cohere Rerank, Next.js, Docker, pytest"
+              date="Jun 2026 - Present"
+              stack="Python, FastAPI, LangGraph, OpenAI, PostgreSQL/pgvector, Next.js, Docker, pytest"
               source="https://github.com/estherdev03/MaplePath"
               demo="https://maple-path-black.vercel.app"
               bullets={[
-                "Architected a LangGraph agent workflow with typed state that routes applicant intake through extraction, NOC retrieval, classification and eligibility evaluation.",
-                "Built a hybrid search pipeline (BM25, pgvector, Reciprocal Rank Fusion, Cohere reranking) over 516 NOC 2021 groups, reaching a 100% top-10 hit rate and 0.673 NDCG@10 (+14% over keyword-only search) across 4 benchmarked pipelines on a 9-query labelled set, sized to fit Cohere Rerank free-tier limits.",
-                "Engineered a 100% deterministic Pydantic rule engine for CRS scoring, the FSW 67-point grid and 5 language-test-to-CLB conversions, verified by an automated pytest suite.",
+                "Architected a LangGraph agent workflow with typed state that routes intake through LLM extraction, user confirmation, NOC retrieval and classification, CRS and eligibility scoring, and personalized advice.",
+                "Implemented and benchmarked 4 retrieval pipelines (BM25, pgvector, Reciprocal Rank Fusion, Cohere-reranked hybrid) over 516 NOC 2021 groups on 300 labelled job descriptions, then shipped pgvector semantic search (0.609 NDCG@10, 99% top-10 hit rate), +0.108 over keyword search (0.501) and ahead of the hybrid (0.583).",
+                "Engineered a 100% deterministic Pydantic rule engine for CRS scoring, the FSW 67-point grid and 5 language-test-to-CLB conversions, with 100% test coverage of the CRS and API modules.",
               ]}
             />
             <Project
