@@ -39,7 +39,7 @@ The résumé is `public/Esther_Tran_Resume.pdf` (path set in `site.resume`). Pro
 
 - The model is `public/models/companion.glb`, loaded with three.js `GLTFLoader` (Draco and Meshopt supported) in `lib/three/glbCompanionAdapter.ts`.
 - Her animation clips are matched to gestures (walk, wave and so on) by name, using the keyword lists in `COMPANION_CONFIG`.
-- To try a different model, press `H` to open the companion dock, or drag a `.glb` file onto the page. The file is kept in the browser's IndexedDB (`lib/three/modelStorage.ts`) until you reset it to the default.
+- **Companion Studio (development only):** with `npm run dev`, a dock at the bottom of the page lets you load a different `.glb` model and play each gesture. Press `H` to open it, or drag a `.glb` file onto the page. The model is kept in the browser's IndexedDB (`lib/three/modelStorage.ts`) until you reset it to the default. The Studio is left out of production builds, so visitors never see it.
 
 ## Tech Stack
 
