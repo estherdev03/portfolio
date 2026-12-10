@@ -47,7 +47,7 @@ export interface CompanionEngineCallbacks {
 }
 
 /** Cruise walking speed in world units / second at section scale 1. */
-const WALK_MAX_SPEED = 3.0;
+const WALK_MAX_SPEED = 2.8;
 /** Distance (at scale 1) over which she slows down before reaching a waypoint. */
 const WALK_ARRIVE_DIST = 0.9;
 /**
