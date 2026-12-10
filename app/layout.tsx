@@ -1,16 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Schibsted_Grotesk } from "next/font/google";
-import { Chrome } from "@/components/site/Chrome";
-import { ResumeDialog } from "@/components/site/ResumeDialog";
+import { JetBrains_Mono, Kanit } from "next/font/google";
 import { site } from "@/content/content";
-import "./site.css";
+import "./globals.css";
 
-const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted", display: "swap" });
-const mono = IBM_Plex_Mono({
+const kanit = Kanit({
   subsets: ["latin"],
-  variable: "--font-plex",
+  variable: "--font-kanit",
   display: "swap",
-  weight: ["300", "400", "500"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+});
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+  display: "swap",
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -23,7 +26,7 @@ export const metadata: Metadata = {
     "Esther Tran",
     "software engineer",
     "internship",
-    "Winter 2027",
+    "Summer 2027",
     "University of Calgary",
     "TypeScript",
     "Python",
@@ -44,31 +47,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#efece6",
+  themeColor: "#0C0C0C",
 };
-
-/** Runs before first paint: marks JS as available so the scroll-reveal styles apply (content stays visible without JS). */
-const bootScript = `document.documentElement.classList.add('js')`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-      </head>
-      <body>
-        <a href="#main" className="skip">
-          Skip to content
-        </a>
-        <div className="grid" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </div>
-        <Chrome />
-        <main id="main">{children}</main>
-        <ResumeDialog />
-      </body>
+    <html lang="en" className={`scroll-smooth ${kanit.variable} ${mono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
