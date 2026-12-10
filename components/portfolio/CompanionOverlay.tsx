@@ -46,6 +46,12 @@ interface CompanionOverlayProps {
 
 const MESHY_MODEL_URL = 'https://www.meshy.ai/s/V5tbwj';
 
+/**
+ * The Companion Studio (model swap dock, 'H' shortcut, drag-and-drop .glb) is a testing
+ * tool: it only exists on `npm run dev`, never on the live site.
+ */
+const STUDIO_ENABLED = process.env.NODE_ENV === 'development';
+
 const QUICK_GESTURES: { id: CompanionGesture; label: string }[] = [
   { id: 'wave', label: 'Wave' },
   { id: 'jump', label: 'Jump' },
@@ -151,14 +157,16 @@ export const CompanionOverlay = forwardRef<CompanionOverlayHandle, CompanionOver
 
       engineRef.current = engine;
 
-      // Auto-restore previously uploaded Meshy .glb model from IndexedDB
-      void loadCustomGlbFromStorage().then((savedFile) => {
-        if (savedFile && engineRef.current === engine) {
-          void engine.loadModelFile(savedFile).then((info) => {
-            if (info) setCustomLoaded(true);
-          });
-        }
-      });
+      // Auto-restore previously uploaded Meshy .glb model from IndexedDB (Studio only)
+      if (STUDIO_ENABLED) {
+        void loadCustomGlbFromStorage().then((savedFile) => {
+          if (savedFile && engineRef.current === engine) {
+            void engine.loadModelFile(savedFile).then((info) => {
+              if (info) setCustomLoaded(true);
+            });
+          }
+        });
+      }
 
       return () => {
         engine.dispose();
@@ -174,8 +182,9 @@ export const CompanionOverlay = forwardRef<CompanionOverlayHandle, CompanionOver
       }
     };
 
-    // Keyboard shortcut 'H' to toggle dock + global drag-and-drop for .glb files
+    // Keyboard shortcut 'H' to toggle dock + global drag-and-drop for .glb files (Studio only)
     useEffect(() => {
+      if (!STUDIO_ENABLED) return;
       const onKeyDown = (e: KeyboardEvent) => {
         if (
           e.key.toLowerCase() === 'h' &&
@@ -264,7 +273,7 @@ export const CompanionOverlay = forwardRef<CompanionOverlayHandle, CompanionOver
         </div>
 
         {/* Full-Window Drag & Drop Indicator for .glb files */}
-        {isFileDragging && (
+        {STUDIO_ENABLED && isFileDragging && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C0C0C]/90 p-6 pointer-events-none">
             <div className="rounded-3xl border-2 border-dashed border-[#BBCCD7] bg-[#141720] px-10 py-8 text-center">
               <p className="text-xl font-bold uppercase tracking-wide text-white">
@@ -285,6 +294,7 @@ export const CompanionOverlay = forwardRef<CompanionOverlayHandle, CompanionOver
             </div>
           )}
 
+          {STUDIO_ENABLED && (
           <button
             type="button"
             onClick={() => setDockOpen((prev) => !prev)}
@@ -306,8 +316,9 @@ export const CompanionOverlay = forwardRef<CompanionOverlayHandle, CompanionOver
               </>
             )}
           </button>
+          )}
 
-          {dockOpen && (
+          {STUDIO_ENABLED && dockOpen && (
             <div className="mt-2 flex flex-col gap-2.5 rounded-2xl border border-[#D7E2EA]/20 bg-[#111319]/96 px-4 py-3 text-xs text-[#D7E2EA] shadow-2xl">
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <input
