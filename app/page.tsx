@@ -1,9 +1,4 @@
-import { ContactSection } from "@/components/site/ContactSection";
-import { IntroSection } from "@/components/site/IntroSection";
-import { PageEffects } from "@/components/site/PageEffects";
-import { ProjectsSection } from "@/components/site/ProjectsSection";
-import { RobotStage } from "@/components/site/RobotStage";
-import { StackSection } from "@/components/site/StackSection";
+import { HomeApp } from "@/components/portfolio/HomeApp";
 import { education, site } from "@/content/content";
 
 const personJsonLd = {
@@ -43,12 +38,7 @@ export default function Home() {
           __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <RobotStage />
-      <PageEffects />
-      <IntroSection />
-      <StackSection />
-      <ProjectsSection />
-      <ContactSection />
+      <HomeApp />
     </>
   );
 }

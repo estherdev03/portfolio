@@ -42,26 +42,29 @@ export const site = {
   name: "Esther Tran",
   role: "CS Student & Junior Software Engineer",
   footerRole: "Junior Software Engineer",
-  availability: "Actively seeking Winter 2027 Software Engineering Internships",
+  availability: "Actively seeking Summer 2027 Software Engineering Internships",
   valueStatement:
     "Fourth-year Computer Science student who writes clean, typed and well-tested code that scales predictably, from retrieval pipelines to two-factor auth.",
   bio: "I'm a fourth-year Computer Science student with a strong foundation in data structures, algorithms and web systems. I care deeply about writing clean, typed and well-tested code that scales predictably. When I'm not coding, you'll find me practicing LeetCode patterns or reading engineering postmortems.",
-  location: "Calgary, AB",
+  location: "Calgary, AB, Canada",
   workPreference: "Open to remote or relocation",
   responseNote: "I check email daily",
   email: "thimytuyen.tran@ucalgary.ca",
   resume: "/Esther_Tran_Resume.pdf",
   socials: {
-    github: { label: "github.com/estherdev03", href: "https://github.com/estherdev03" },
+    github: {
+      label: "github.com/estherdev03",
+      href: "https://github.com/estherdev03",
+    },
     linkedin: {
       label: "linkedin.com/in/esthertran",
       href: "https://www.linkedin.com/in/esthertran",
     },
   },
   seo: {
-    title: "Esther Tran · Junior Software Engineer",
+    title: "Esther Tran",
     description:
-      "Esther Tran is a fourth-year Computer Science student at the University of Calgary seeking Winter 2027 software engineering internships. Full-stack TypeScript and Python, RAG retrieval, and secure auth.",
+      "Esther Tran is a fourth-year Computer Science student at the University of Calgary seeking Summer 2027 software engineering internships. Full-stack TypeScript and Python, RAG retrieval, and secure auth.",
   },
 } as const;
 
@@ -271,7 +274,12 @@ export const maplePathStory = {
     { id: "extract", label: "Extract", sub: "LLM → Pydantic", kind: "llm" },
     { id: "confirm", label: "Confirm", sub: "user", kind: "io" },
     { id: "retrieve", label: "Retrieve", sub: "pgvector · NOC", kind: "data" },
-    { id: "classify", label: "Classify", sub: "LLM picks candidate", kind: "llm" },
+    {
+      id: "classify",
+      label: "Classify",
+      sub: "LLM picks candidate",
+      kind: "llm",
+    },
     { id: "score", label: "Score", sub: "deterministic CRS", kind: "rule" },
     { id: "advise", label: "Advise", sub: "LLM", kind: "llm" },
   ],
@@ -326,12 +334,28 @@ export const commits = [
 /* ------------------------------------------------------------------------ */
 
 export const toolkit = [
-  { group: "Languages", tone: "lavender", items: ["TypeScript", "JavaScript", "Python"] },
-  { group: "Frontend", tone: "peach", items: ["React", "Next.js", "Vite", "TailwindCSS"] },
+  {
+    group: "Languages",
+    tone: "lavender",
+    items: ["TypeScript", "JavaScript", "Python"],
+  },
+  {
+    group: "Frontend",
+    tone: "peach",
+    items: ["React", "Next.js", "Vite", "TailwindCSS"],
+  },
   {
     group: "Backend & Databases",
     tone: "mint",
-    items: ["Node.js", "NestJS", "Express", "FastAPI", "SQLAlchemy", "MongoDB", "PostgreSQL"],
+    items: [
+      "Node.js",
+      "NestJS",
+      "Express",
+      "FastAPI",
+      "SQLAlchemy",
+      "MongoDB",
+      "PostgreSQL",
+    ],
   },
   {
     group: "DevOps & Tools",
@@ -381,7 +405,11 @@ export const learning = {
   intro:
     "Self-directed learning I'm doing now, outside of coursework and projects. This is study, not production experience.",
   tracks: [
-    { title: "AWS cloud", items: ["ECS", "Lambda", "S3", "DynamoDB", "IAM / VPC"], tone: "peach" },
+    {
+      title: "AWS cloud",
+      items: ["ECS", "Lambda", "S3", "DynamoDB", "IAM / VPC"],
+      tone: "peach",
+    },
     {
       title: "Distributed systems",
       items: ["Raft", "CAP theorem", "Sharding", "Kafka / SQS"],
@@ -416,14 +444,22 @@ export const heroPrompts = [
   "Build a RAG assistant for Canada's Express Entry system.",
   "Add TOTP two-factor auth and OAuth2 to a NestJS API.",
   "Ship a multi-layer canvas editor in React.",
-  "Find a Winter 2027 software engineering intern.",
+  "Find a Summer 2027 software engineering intern.",
 ] as const;
 
 /** The short list beside the intro box. */
-export const focusAreas = ["Full-stack web", "AI & RAG systems", "Backend & security"] as const;
+export const focusAreas = [
+  "Full-stack web",
+  "AI & RAG systems",
+  "Backend & security",
+] as const;
 
 /** Project order in the slider. */
-export const projectOrder: ProjectSlug[] = ["maplepath", "pomodoro", "artboard"];
+export const projectOrder: ProjectSlug[] = [
+  "maplepath",
+  "pomodoro",
+  "artboard",
+];
 
 /** One-line proof point per project, shown under its description (taken from `specs` above). */
 export const projectHighlights: Record<ProjectSlug, string> = {
