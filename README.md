@@ -1,40 +1,55 @@
 # Esther Tran — Portfolio
 
-My personal software engineering portfolio, built with Next.js 16, React 19 and three.js.
+My personal software engineering portfolio, built with Next.js 16, React 19, Tailwind CSS 4, Motion and three.js.
 
 **Live site:** [esthertran.dev](https://esthertran.dev)
 
 ## The design
 
-A warm paper-white page with thin grid lines, mono labels, an orange-to-pink gradient accent, and a white-and-orange robot built entirely in three.js that stays behind the content. Scrolling moves the camera from the full robot to a close-up of its head; the head follows the cursor, and the robot blinks, winks and waves now and then. Hovering a link or button marked `data-wink` makes it wink.
+A dark editorial page with oversized uppercase headings (Kanit), mono details (JetBrains Mono) and scroll-driven motion. A 3D chibi "mini Esther" walks along beside the content as you scroll. She greets you in the hero, then walks to the bottom-right corner of the screen and stays there, changing her gesture and speech bubble for each section. She reacts when you hover or open a project, hover the contact buttons, copy the email address or click on her.
 
-The robot loads on the client after the page is interactive, so it never blocks the first paint. It is skipped when WebGL isn't available or the browser asks to save data; the page works the same without it.
+A page loader waits for the fonts and her 3D model before the page slides in. If something is slow, it gives up after 12 seconds. When the visitor asks for reduced motion, she stands still instead of walking.
 
-The home page (`app/page.tsx`) has four parts:
+The home page (`components/portfolio/HomeApp.tsx`) has six sections:
 
-- **Intro** (`#intro`): name, role, a typing prompt box and focus areas
-- **Stack** (`#stack`): an auto-sliding strip of skills, what I'm currently learning, and my engineering principles
-- **Projects** (`#projects`): a slider (auto-advances every 6s, pauses on hover) with live demo, source and "Architecture & specs" links
+- **Hero**: name, tagline and a contact button
+- **Marquee**: two rows of scrolling tiles with project metrics and stacks
+- **About** (`#about`): a short bio, school, GPA and honours
+- **Expertise**: what I work on, as a numbered list
+- **Projects** (`#projects`): stacked cards that pin and shrink as you scroll. "Inspect Build" opens a details panel with links to the full case study, GitHub and the live demo.
   - [MaplePath](https://github.com/estherdev03/MaplePath) ([demo](https://maple-path-black.vercel.app))
   - [Pomodoro App](https://github.com/estherdev03/pomodoro-app) ([demo](https://pomodoro-murex-beta.vercel.app))
   - [Artboard](https://github.com/estherdev03/artboard) ([demo](https://artboard-navy.vercel.app))
-- **Contact** (`#contact`) and **Education** (`#education`): contact form, links, résumé viewer and education details
+- **Contact** (`#contact`): contact form, copy-email button, and a footer with GitHub, LinkedIn, email and résumé links
 
 Each project also has a detail page at `/work/[slug]` (architecture, features, challenges, testing, stack).
 
 ## Editing content
 
-Every word, link and number lives in [`content/content.ts`](content/content.ts). Components only render what is there, so update that file to change the site. The home page uses `site`, `projects`, `toolkit`, `learning`, `principles`, `education`, plus `homeNav`, `heroPrompts`, `focusAreas`, `projectOrder` and `projectHighlights` at the end of the file.
+Site content lives in two files:
 
-The résumé is `public/Esther_Tran_Resume.pdf` (path set in `site.resume`).
+- [`content/content.ts`](content/content.ts): the source data, including name, bio, SEO title and description, socials, education, projects and the case-study pages.
+- [`content/portfolio.ts`](content/portfolio.ts): what the home page shows, mostly built from `content.ts`. It holds the profile (`PORTFOLIO_PROFILE`, including the About paragraph), the marquee tiles, the expertise list and the project cards.
+
+The companion's speech, reactions and positions for each section are in [`lib/companionConfig.ts`](lib/companionConfig.ts). Her walking speed and movement are in [`lib/three/companionEngine.ts`](lib/three/companionEngine.ts).
+
+The résumé is `public/Esther_Tran_Resume.pdf` (path set in `site.resume`). Project artwork is in `public/projects/`.
+
+## The companion
+
+- The model is `public/models/companion.glb`, loaded with three.js `GLTFLoader` (Draco and Meshopt supported) in `lib/three/glbCompanionAdapter.ts`.
+- Her animation clips are matched to gestures (walk, wave and so on) by name, using the keyword lists in `COMPANION_CONFIG`.
+- To try a different model, press `H` to open the companion dock, or drag a `.glb` file onto the page. The file is kept in the browser's IndexedDB (`lib/three/modelStorage.ts`) until you reset it to the default.
 
 ## Tech Stack
 
 - [Next.js 16](https://nextjs.org) (App Router, Server Actions) and TypeScript
 - [React 19](https://react.dev)
-- [three.js](https://threejs.org) for the robot (`components/site/robot.ts`, loaded client-side after first paint)
-- Plain CSS in `app/site.css`
-- `next/font`: Schibsted Grotesk and IBM Plex Mono
+- [Tailwind CSS 4](https://tailwindcss.com) (`app/globals.css`)
+- [Motion](https://motion.dev) for scroll and entrance animations
+- [three.js](https://threejs.org) for the 3D companion
+- [Lucide](https://lucide.dev) icons
+- `next/font`: Kanit and JetBrains Mono
 
 ## Getting Started
 
@@ -61,22 +76,33 @@ Then open [http://localhost:3000](http://localhost:3000).
 ```
 app/
 ├── actions.ts             # Server action for the contact form (Formspree)
-├── layout.tsx             # Root layout: fonts, metadata, nav, résumé viewer
-├── page.tsx               # Home page (Intro, Stack, Projects, Contact)
-├── site.css               # All styles
+├── layout.tsx             # Root layout: fonts and metadata
+├── page.tsx               # Home page + structured data
+├── globals.css            # Tailwind and global styles
 ├── work/[slug]/page.tsx   # Project detail pages
 └── icon / apple-icon / opengraph-image / twitter-image / robots / sitemap
-components/site/
-├── Chrome.tsx             # Announcement bar + nav
-├── Logo.tsx               # Gradient "C" logo with two eyes (nav)
-├── brandMark.tsx          # Same logo for the generated favicon and Apple icon
-├── RobotStage.tsx         # Canvas that loads robot.ts on the client
-├── robot.ts               # The three.js robot scene
-├── IntroSection.tsx, StackSection.tsx, ProjectsSection.tsx, ContactSection.tsx
-├── PageEffects.tsx        # Scroll reveals + the right-hand section rail
-└── ResumeDialog.tsx       # In-page résumé viewer (opens the PDF in a new tab on phones)
-content/content.ts         # All site content
-public/Esther_Tran_Resume.pdf
+components/portfolio/
+├── HomeApp.tsx            # Puts the sections, loader and companion together
+├── PageLoader.tsx         # Loading screen
+├── HeroSection.tsx, MarqueeSection.tsx, AboutSection.tsx,
+│   ExpertiseSection.tsx, ProjectsSection.tsx, ContactSection.tsx
+├── ContactForm.tsx        # Contact form
+├── CompanionOverlay.tsx   # Canvas for the 3D companion, speech bubble, model dock
+├── Buttons.tsx            # Shared buttons
+└── MotionPrimitives.tsx   # FadeIn and AnimatedText helpers
+content/
+├── content.ts             # Source content
+└── portfolio.ts           # Home page content
+lib/
+├── companionConfig.ts     # Companion lines, reactions and positions
+└── three/
+    ├── companionEngine.ts     # three.js scene, walking, gestures
+    ├── glbCompanionAdapter.ts # Loads the .glb and maps clips and body zones
+    └── modelStorage.ts        # Saves a custom model in IndexedDB
+public/
+├── models/companion.glb
+├── projects/              # Project artwork
+└── Esther_Tran_Resume.pdf
 ```
 
 ## Contact Form
