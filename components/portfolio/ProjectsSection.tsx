@@ -143,6 +143,17 @@ export function ProjectsSection({ onCompanionProjectHover, onCompanionProjectOpe
     onCompanionProjectOpen?.(selectedProject ? selectedProject.number : null);
   }, [selectedProject, onCompanionProjectOpen]);
 
+  // Freeze the page behind the open project panel so it doesn't scroll along with it.
+  const isPanelOpen = selectedProject !== null;
+  useEffect(() => {
+    if (!isPanelOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isPanelOpen]);
+
   return (
     <section
       id="projects"
@@ -189,7 +200,7 @@ export function ProjectsSection({ onCompanionProjectHover, onCompanionProjectOpe
               exit={{ opacity: 0, y: 12, scale: 0.97 }}
               transition={{ duration: 0.24 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl border border-[#D7E2EA]/25 bg-[#121318] p-6 sm:p-9 text-[#D7E2EA]"
+              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-3xl border border-[#D7E2EA]/25 bg-[#121318] p-6 sm:p-9 text-[#D7E2EA]"
             >
               <button
                 type="button"
